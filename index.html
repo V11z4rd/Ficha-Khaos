@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ficha de Stand - T20 Chaos Edition</title>
+    <!-- Importando fontes modernas para estilo RPG/Anime -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+
+    <link href="./global.css" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Barra de Ações Flutuante -->
+        <div class="toolbar">
+            <h3>KHAOS MECHANICS V4.0</h3>
+            <div class="btn-group">
+                <button class="btn btn-primary" id="save-button">💾 Salvar Ficha</button>
+                <button class="btn" id="load-button">📂 Carregar</button>
+                <button class="btn btn-secondary" id="theme-toggle">☀️ Modo Claro</button>
+                <input type="file" id="file-input" style="display: none;" accept=".json">
+            </div>
+        </div>
+
+        <!-- Cabeçalho -->
+        <header>
+            <h1>Manifestação Chaos</h1>
+            <p>Suplemento de Sistema para Tormenta 20</p>
+        </header>
+
+        <!-- Seção 1: Vínculo de Alma -->
+        <div class="card">
+            <div class="card-title">Sincronia de Registro</div>
+            <div class="grid-3">
+                <div class="field">
+                    <label>Designação do Stand</label>
+                    <input type="text" id="stand-name" placeholder="Ex: Shining Gravity">
+                </div>
+                <div class="field">
+                    <label>Usuário Vinculado</label>
+                    <input type="text" id="user-name" placeholder="Nome do Personagem">
+                </div>
+                <div class="field">
+                    <label>Gatilho Musical / Eco</label>
+                    <input type="text" id="music-ref" placeholder="Música ou Banda">
+                </div>
+            </div>
+            <div class="grid-2">
+                <div class="field">
+                    <label>Âncora Emocional & Coloração da Aura</label>
+                    <input type="text" id="emotion-type" placeholder="Ex: Esperança (Verde / Branco)">
+                </div>
+                <div class="field">
+                    <label>Modificador / Bônus Passivo Permanente</label>
+                    <input type="text" id="passive-bonus" placeholder="Ex: +2 em Vontade, Imunidade a Medo">
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção 2: Matriz de Parâmetros (Atributos) -->
+        <div class="card">
+            <div class="card-title">Matriz de Parâmetros (Ranks E a A)</div>
+            <div class="attribute-grid">
+                <div class="attr-box field">
+                    <label>Poder Destrutivo</label>
+                    <input type="text" id="attr-power" placeholder="Rank / Dano">
+                </div>
+                <div class="attr-box field">
+                    <label>Velocidade</label>
+                    <input type="text" id="attr-speed" placeholder="Rank / Reação">
+                </div>
+                <div class="attr-box field">
+                    <label>Precisão</label>
+                    <input type="text" id="attr-precision" placeholder="Rank / Acerto">
+                </div>
+                <div class="attr-box field">
+                    <label>Alcance</label>
+                    <input type="text" id="attr-range" placeholder="Rank / Distância">
+                </div>
+                <div class="attr-box field">
+                    <label>Estamina</label>
+                    <input type="text" id="attr-stamina" placeholder="Rank / Defesa">
+                </div>
+                <div class="attr-box field">
+                    <label>Evolução</label>
+                    <input type="text" id="attr-evolution" placeholder="Rank / Potencial">
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção 3: Vetores de Ataque -->
+        <div class="card">
+            <div class="card-title">Vetores de Ataque & Resiliência</div>
+            <div class="grid-2">
+                <div class="field">
+                    <label>Ofensiva Padrão (Ataque & Dano Calculado)</label>
+                    <input type="text" id="combat-attack" placeholder="Ex: +12 Luta / Dano: 2d12+7 Impacto">
+                </div>
+                <div class="field">
+                    <label>Infusão Chaos (Modificações & Encantamentos Absorvidos)</label>
+                    <input type="text" id="soul-tuning" placeholder="Ex: Maciço, Cruel, Encantamento Energético">
+                </div>
+            </div>
+            <div class="grid-2">
+                <div class="field">
+                    <label>Limiar de Supressão (1/3 dos PV Máximos do Usuário)</label>
+                    <input type="text" id="ko-threshold" placeholder="CD do Teste de Vontade se quebrado">
+                </div>
+                <div class="field">
+                    <label>Vulnerabilidade Restritiva (Desvantagem Única)</label>
+                    <input type="text" id="weakness" placeholder="Ex: Inativo sob chuva forte">
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção 4: Projeções Visuais e Habilidades -->
+        <div class="card">
+            <div class="card-title">Manifestação Estética</div>
+            <div class="field">
+                <label>Forma Espiritual & Anatomia do Stand</label>
+                <textarea id="appearance" placeholder="Descreva a forma visual, armadura, emanação de energia chaos ou padrão anatômico do Stand..."></textarea>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Diretrizes de Habilidades Chaos</div>
+            <div class="field">
+                <label>Vetor de Projeção Principal (Habilidade Central - Custo em PM)</label>
+                <textarea id="main-skill" placeholder="Nome da Habilidade, Custo de PM e Mecânica Completa..."></textarea>
+            </div>
+            <div class="field" style="margin-top: 15px;">
+                <label>Módulos de Evolução Secundários & Talentos Gerais Extraídos</label>
+                <textarea id="sub-skills" placeholder="Habilidades adquiridas nos marcos de nível (5, 10, 15, 20) e poderes de usuário como ORA ORA, Deflexão Chaos, etc..."></textarea>
+            </div>
+        </div>
+
+    </div>
+
+    <script type="module" src="./index.js"></script>
+</body>
+</html>
